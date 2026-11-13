@@ -11,6 +11,7 @@ while True:
         print("Ошибка")
         K = input("Введите целое положительно число: ")
 def DigitCountSum(K):
+    K = int(K)
     a = K
     C = 0
     while a != 0:
@@ -25,9 +26,9 @@ def DigitCountSum(K):
 C, S = DigitCountSum(K)
 print(C, S)
 
-d = 5
+d = 4
 while d !=0:
-    K = input("Введите целое положительно число: ")
+    K = int(input("Введите целое положительно число: "))
     d -= 1
     C, S = DigitCountSum(K)
     print(C, S)
