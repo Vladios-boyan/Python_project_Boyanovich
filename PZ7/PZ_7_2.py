@@ -8,29 +8,27 @@ k = int(input("Введите K (от 1 до 9): "))
 
 if 0 < k < 10:
     res = ""
-
     for c in s:
         low = c.lower()
-
         if "а" <= low <= "е":
-            idx = ord(low) - ord("а")
+            idx = ord(low)-ord("а")
         elif "ж" <= low <= "я":
-            idx = ord(low) - ord("а") - 1
+            idx = ord(low)-ord("а")-1
         else:
             res += c
             continue
 
-        idx = (idx + k) % 32
+        idx = (idx+k)%32
         if idx < 6:
-            new_c = chr(ord("а") + idx)
+            new_c = chr(ord("а")+idx)
         else:
-            new_c = chr(ord("а") + idx + 1)
+            new_c = chr(ord("а")+idx+1)
 
         if c.isupper():
             new_c = new_c.upper()
-
         res += new_c
-
     print("Зашифрованная строка:", res)
 else:
     print("K должно быть больше 0 и меньше 10.")
+
+
