@@ -7,7 +7,7 @@ text = input("Введите предложение на русском язык
 k = int(input("Введите K (от 1 до 9): "))
 
 if 0 < k < 10:
-    encrypted_text = ""
+    enctext = ""
 
     for character in text:
         lower_character = character.lower()
@@ -17,7 +17,7 @@ if 0 < k < 10:
         elif "ж" <= lower_character <= "я":
             index = ord(lower_character) - ord("а") - 1
         else:
-            encrypted_text += character
+            enctext += character
             continue
 
         index = (index + k) % 32
@@ -29,8 +29,8 @@ if 0 < k < 10:
         if character.isupper():
             encrypted_character = encrypted_character.upper()
 
-        encrypted_text += encrypted_character
+        enctext += encrypted_character
 
-    print("Зашифрованная строка:", encrypted_text)
+    print("Зашифрованная строка:", enctext)
 else:
     print("K должно быть больше 0 и меньше 10.")
