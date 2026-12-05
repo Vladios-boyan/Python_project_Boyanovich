@@ -3,34 +3,34 @@
 #регистра, расположенную в алфавите на K-й позиции после исходной буквы.
 #Букву «ё» в алфавите не учитывать, знаки препинания и пробелы не изменять.
 
-text = input("Введите предложение на русском языке: ")
+s = input("Введите предложение на русском языке: ")
 k = int(input("Введите K (от 1 до 9): "))
 
 if 0 < k < 10:
-    enctext = ""
+    res = ""
 
-    for character in text:
-        lower_character = character.lower()
+    for c in s:
+        low = c.lower()
 
-        if "а" <= lower_character <= "е":
-            index = ord(lower_character) - ord("а")
-        elif "ж" <= lower_character <= "я":
-            index = ord(lower_character) - ord("а") - 1
+        if "а" <= low <= "е":
+            idx = ord(low) - ord("а")
+        elif "ж" <= low <= "я":
+            idx = ord(low) - ord("а") - 1
         else:
-            enctext += character
+            res += c
             continue
 
-        index = (index + k) % 32
-        if index < 6:
-            encrypted_character = chr(ord("а") + index)
+        idx = (idx + k) % 32
+        if idx < 6:
+            new_c = chr(ord("а") + idx)
         else:
-            encrypted_character = chr(ord("а") + index + 1)
+            new_c = chr(ord("а") + idx + 1)
 
-        if character.isupper():
-            encrypted_character = encrypted_character.upper()
+        if c.isupper():
+            new_c = new_c.upper()
 
-        enctext += encrypted_character
+        res += new_c
 
-    print("Зашифрованная строка:", enctext)
+    print("Зашифрованная строка:", res)
 else:
     print("K должно быть больше 0 и меньше 10.")
